@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pic - A</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: #f8f9fa; 
+            color: #1a1a1a; 
+            line-height: 1.6;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* --- STICKY NAVIGATION --- */
+        .nav-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: 0.3s;
+            background: transparent;
+        }
+
+        /* Class added via JavaScript on scroll */
+        .nav-scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-bar { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 15px 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 800; color: white; cursor: pointer; transition: 0.3s; }
+        .nav-scrolled .logo { color: #1a1a1a; }
+
+        .nav-links { display: flex; gap: 20px; align-items: center; }
+        .nav-links a { color: white; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: 0.3s; }
+        .nav-scrolled .nav-links a { color: #1a1a1a; }
+        .nav-links a:hover { color: #00d2ff !important; }
+
+        /* --- HERO SECTION --- */
+        .hero { 
+            position: relative;
+            height: 100vh;
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            text-align: center;
+            color: white;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1493863641943-9b68992a8d07?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 80px;
+        }
+        
+        .hero-content { max-width: 800px; padding: 0 20px; }
+        .hero h1 { 
+            font-size: clamp(2.5rem, 8vw, 5rem); 
+            font-weight: 800;
+            line-height: 1; 
+            margin-bottom: 20px; 
+            letter-spacing: -2px;
+        }
+        .hero p { 
+            font-size: 1.25rem; 
+            margin-bottom: 40px; 
+            opacity: 0.9; 
+            font-weight: 400;
+        }
+
+        /* --- BUTTONS --- */
+        button, .btn { 
+            padding: 18px 40px; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            transition: 0.2s; 
+            font-weight: 600; 
+            border: none; 
+            font-size: 1rem; 
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .btn-outline { background: transparent; border: 2px solid white; color: white; }
+        .nav-scrolled .btn-outline { border-color: #1a1a1a; color: #1a1a1a; }
+        .btn-outline:hover { background: white; color: #1a1a1a; }
+        .nav-scrolled .btn-outline:hover { background: #1a1a1a; color: white; }
+        
+        .btn-dark { background: #1a1a1a; color: white; border-radius: 5px; }
+        .btn-solid { background: #1a1a1a; color: white; width: 100%; margin-top: 15px; }
+
+        /* --- FEATURES SECTION --- */
+        .features-section { padding: 100px 0; background: white; }
+        .section-title { text-align: center; margin-bottom: 60px; font-size: 2.5rem; font-weight: 800; color: #1a1a1a; }
+        
+        .features-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 40px; 
+        }
+        .f-card { 
+            padding: 40px; 
+            background: #fff;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        /* --- CAROUSEL FOOTER --- */
+        footer { background: #1a1a1a; color: white; padding: 60px 0; margin-top: 80px; }
+        
+        .carousel-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        .carousel-slide {
+            min-width: 100%;
+            height: 400px;
+        }
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            padding: 15px;
+            cursor: pointer;
+            z-index: 10;
+            border-radius: 50%;
+            text-transform: none;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .carousel-btn:hover { background: #00d2ff; }
+        .prev-btn { left: 20px; }
+        .next-btn { right: 20px; }
+
+        /* --- AUTH & APP STYLES --- */
+        .auth-container { display: flex; justify-content: center; align-items: center; min-height: 100vh; background: #f0f2f5; }
+        .auth-card { 
+            background: white; width: 100%; max-width: 400px; padding: 50px 40px; 
+            border-radius: 12px; color: #333; text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        input, select { 
+            width: 100%; padding: 15px; margin: 10px 0; 
+            border: 1px solid #ddd; border-radius: 4px; background: #fff; 
+        }
+
+        .hidden { display: none !important; }
+        
+        /* --- SCRAPBOOK GALLERY STYLE --- */
+        .gallery { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+            gap: 40px; 
+            padding: 60px 0; 
+        }
+        
+        .memory-card { 
+            background: white; 
+            padding: 15px 15px 40px 15px;
+            border-radius: 2px; 
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15); 
+            position: relative;
+            transition: 0.3s;
+            transform: rotate(var(--rotation, 0deg));
+        }
+
+        .memory-card:hover {
+            transform: scale(1.05) rotate(0deg);
+            z-index: 5;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .memory-card img, .memory-card video { 
+            width: 100%; 
+            height: 250px; 
+            object-fit: cover; 
+            cursor: pointer; 
+            display: block;
+            border: 1px solid #eee;
+        }
+
+        .timestamp { 
+            font-family: 'Inter', sans-serif;
+            font-size: 0.7rem; 
+            color: #888; 
+            margin-top: 15px; 
+            display: block; 
+            text-align: center;
+            font-style: italic;
+        }
+
+        /* --- FULL SCREEN VIEWER --- */
+        #imgViewer {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        #imgViewer img, #imgViewer video {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 5px;
+            box-shadow: 0 0 20px rgba(255,255,255,0.1);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .carousel-slide { height: 250px; }
+            .nav-bar { padding: 10px 20px; }
+            .nav-links { gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="imgViewer" onclick="this.style.display='none'">
+        <div id="viewerContent"></div>
+    </div>
+
+    <div id="landingPage">
+        <div class="nav-wrapper" id="mainNav">
+            <nav class="nav-bar">
+                <div class="logo" onclick="location.reload()">Pic - A</div>
+                <div class="nav-links">
+                    <a href="#" onclick="location.reload()">Home</a>
+                    <a href="#features">About Us</a>
+                    <a href="#footer-info">Contacts</a>
+                    <button class="btn-outline" style="padding: 10px 20px; font-size: 0.8rem;" onclick="showAuth('login')">Login</button>
+                </div>
+            </nav>
+        </div>
+        
+        <header class="hero">
+            <div class="hero-content">
+                <h1>Capture Every<br>Single Moment.</h1>
+                <p>Every moment lasts forever when it becomes a memory</p>
+                <div class="cta-group">
+                    <button class="btn-dark" style="background: white; color: black;" onclick="showAuth('signup')">Create Account</button>
+                </div>
+            </div>
+        </header>
+
+        <section id="features" class="features-section">
+            <div class="container">
+                <h2 class="section-title"> About Us </h2>
+                <div class="features-grid">
+                    <div class="f-card">
+                        <span style="font-size: 3rem;">📸</span>
+                        <h3>Unlimited Storage</h3>
+                        <p>Store many photos as you want.</p>
+                    </div>
+                    <div class="f-card">
+                        <span style="font-size: 3rem;">🔒</span>
+                        <h3>Secure Privacy</h3>
+                        <p>Your memory is your memory, we keep it like that.</p>
+                    </div>
+                    <div class="f-card">
+                        <span style="font-size: 3rem;">⚡</span>
+                        <h3>Easy Access</h3>
+                        <p>Fast uploads any device is applicable.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer id="footer-info">
+            <div class="container">
+                <h2 class="section-title" style="color: white; margin-bottom: 30px;"> Capture every moments</h2>
+                <div class="carousel-container">
+                    <button class="carousel-btn prev-btn" onclick="moveCarousel(-1)">❮</button>
+                    <div class="carousel-track" id="carouselTrack">
+                        <div class="carousel-slide"><img src="https://images.pexels.com/photos/34761746/pexels-photo-34761746.jpeg" alt="1"></div>
+                        <div class="carousel-slide"><img src="https://images.pexels.com/photos/28561170/pexels-photo-28561170.jpeg" alt="2"></div>
+                        <div class="carousel-slide"><img src="https://images.pexels.com/photos/19333753/pexels-photo-19333753.jpeg" alt="3"></div>
+                        <div class="carousel-slide"><img src="https://images.pexels.com/photos/34278923/pexels-photo-34278923.jpeg" alt="4"></div>
+                        <div class="carousel-slide"><img src="https://images.pexels.com/photos/34266025/pexels-photo-34266025.jpeg" alt="5"></div>
+                    </div>
+                    <button class="carousel-btn next-btn" onclick="moveCarousel(1)">❯</button>
+                </div>
+                <div style="text-align: center; margin-top: 40px;">
+                    <h3>Contacts</h3>
+                    <p>Email: angelitolascuna34@gmail.com</p>
+                    <p style="opacity: 0.6; margin-top: 10px;">&copy; 2026 Pic - A. Keep Your Memories Here!.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <div id="authSection" class="auth-container hidden">
+        <div id="signupForm" class="auth-card hidden">
+            <h2 style="margin-bottom: 20px;">Join Pic - A</h2>
+            <input type="text" id="regUser" placeholder="Username">
+            <input type="email" id="regEmail" placeholder="Email Address">
+            <select id="regGender">
+                <option value="" disabled selected>Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+            <input type="password" id="regPass" placeholder="Password">
+            <button class="btn-solid" onclick="register()">Create Account</button>
+            <p style="margin-top:20px;">Already a member? <a href="#" onclick="showAuth('login')">Login</a></p>
+            <p style="margin-top:10px;"><a href="#" onclick="showAuth('landing')">Back to Home</a></p>
+        </div>
+
+        <div id="loginForm" class="auth-card hidden">
+            <h2 style="margin-bottom: 20px;">Welcome Back!</h2>
+            <input type="text" id="loginUser" placeholder="Username">
+            <input type="password" id="loginPass" placeholder="Password">
+            <button class="btn-solid" onclick="login()">Enter Pic - A</button>
+            <p style="margin-top:20px;">New here? <a href="#" onclick="showAuth('signup')">Sign Up</a></p>
+            <p style="margin-top:10px;"><a href="#" onclick="showAuth('landing')">Back to Home</a></p>
+        </div>
+    </div>
+
+    <div id="mainApp" class="container hidden">
+        <nav class="nav-bar" style="position: sticky; top: 0; background: #f8f9fa; z-index: 100; padding: 20px 0;">
+            <div class="logo" style="color: #1a1a1a;">Pic - A</div>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <button onclick="goToGallery()" style="background:none; border: 1px solid #ddd; color: #1a1a1a; padding: 10px; cursor: pointer;">🖼️ My Gallery</button>
+                <button onclick="toggleTrash()" style="background:none; border: 1px solid #ddd; color:#1a1a1a; padding: 10px; cursor: pointer;">🗑️ Trash (<span id="trashCount">0</span>)</button>
+                <button onclick="location.reload()" style="background:none; border: 1px solid #ddd; color:#1a1a1a; padding: 10px; cursor: pointer;">Logout</button>
+            </div>
+        </nav>
+        
+        <div style="background: white; padding: 60px; border-radius: 8px; text-align: center; margin: 40px 0; border: 2px dashed #ddd;">
+            <div onclick="document.getElementById('fileInput').click()" style="cursor: pointer;">
+                <p style="font-size: 1.2rem; font-weight: 600;">Click to Upload Photos or Videos</p>
+                <input type="file" id="fileInput" multiple accept="image/*,video/*" hidden onchange="handleFiles(this.files)">
+            </div>
+        </div>
+        
+        <h3 id="galleryTitle" style="margin-top: 20px;">All Uploads</h3>
+        <div id="gallery" class="gallery"></div>
+        
+        <div id="trashSection" class="hidden">
+            <h3 style="margin-top: 40px; border-top: 2px solid #ddd; padding-top: 20px;">Recycle Bin</h3>
+            <div id="trashGallery" class="gallery"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let carouselIndex = 0;
+
+        // SCROLL EFFECT FOR NAV
+        window.onscroll = function() {
+            const nav = document.getElementById('mainNav');
+            if (window.pageYOffset > 50) {
+                nav.classList.add('nav-scrolled');
+            } else {
+                nav.classList.remove('nav-scrolled');
+            }
+        };
+
+        function goToGallery() {
+            document.getElementById('trashSection').classList.add('hidden');
+            document.getElementById('galleryTitle').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function moveCarousel(direction) {
+            const track = document.getElementById('carouselTrack');
+            const slides = document.querySelectorAll('.carousel-slide');
+            carouselIndex += direction;
+            if (carouselIndex < 0) carouselIndex = slides.length - 1;
+            if (carouselIndex >= slides.length) carouselIndex = 0;
+            track.style.transform = `translateX(-${carouselIndex * 100}%)`;
+        }
+
+        function showAuth(type) {
+            document.getElementById('landingPage').classList.add('hidden');
+            document.getElementById('authSection').classList.add('hidden');
+            document.getElementById('signupForm').classList.add('hidden');
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('mainApp').classList.add('hidden');
+            if (type === 'landing') {
+                document.getElementById('landingPage').classList.remove('hidden');
+            } else {
+                document.getElementById('authSection').classList.remove('hidden');
+                document.getElementById(type + 'Form').classList.remove('hidden');
+            }
+        }
+
+        function register() {
+            const u = document.getElementById('regUser').value;
+            const p = document.getElementById('regPass').value;
+            if(!u || !p) return alert("Fill in all fields");
+            localStorage.setItem('user_'+u, p);
+            alert("Account created!");
+            showAuth('login');
+        }
+
+        function login() {
+            const u = document.getElementById('loginUser').value;
+            const p = document.getElementById('loginPass').value;
+            if(localStorage.getItem('user_'+u) === p && u !== "") {
+                currentUser = u;
+                document.getElementById('authSection').classList.add('hidden');
+                document.getElementById('mainApp').classList.remove('hidden');
+                loadGallery();
+            } else { alert("Invalid credentials"); }
+        }
+
+        function handleFiles(files) {
+            Array.from(files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const rotation = (Math.random() * 6 - 3).toFixed(1); 
+                    const mem = { 
+                        id: Date.now() + Math.random(), 
+                        user: currentUser, 
+                        data: e.target.result, 
+                        type: file.type, 
+                        deleted: false,
+                        rotation: rotation,
+                        uploadDate: new Date().toLocaleString() 
+                    };
+                    let db = JSON.parse(localStorage.getItem('mems') || '[]');
+                    db.push(mem);
+                    localStorage.setItem('mems', JSON.stringify(db));
+                    loadGallery();
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function openFull(data, type) {
+            const viewer = document.getElementById('imgViewer');
+            const content = document.getElementById('viewerContent');
+            viewer.style.display = 'flex';
+            if(type.startsWith('image')) {
+                content.innerHTML = `<img src="${data}">`;
+            } else {
+                content.innerHTML = `<video src="${data}" controls autoplay></video>`;
+            }
+        }
+
+        function loadGallery() {
+            const db = JSON.parse(localStorage.getItem('mems') || '[]');
+            const userMems = db.filter(m => m.user === currentUser);
+            const gal = document.getElementById('gallery');
+            const tGal = document.getElementById('trashGallery');
+            gal.innerHTML = ''; tGal.innerHTML = '';
+            let tCount = 0;
+
+            userMems.forEach(m => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.style.setProperty('--rotation', (m.rotation || 0) + 'deg');
+                
+                const media = m.type.startsWith('image') 
+                    ? `<img src="${m.data}" onclick="openFull('${m.data}', '${m.type}')">` 
+                    : `<video src="${m.data}" onclick="openFull('${m.data}', '${m.type}')"></video>`;
+                
+                if(!m.deleted) {
+                    card.innerHTML = `${media}<div style="padding-top:10px;"><span class="timestamp">${m.uploadDate}</span><button onclick="updateMem(${m.id}, true)" style="background:#ff4757; color:white; width:100%; border-radius:4px; padding:8px; font-size: 0.8rem; margin-top:10px; border:none; cursor:pointer;">Delete</button></div>`;
+                    gal.appendChild(card);
+                } else {
+                    tCount++;
+                    card.innerHTML = `${media}<div style="padding-top:10px;"><span class="timestamp">${m.uploadDate}</span><div style="display: flex; gap: 5px; margin-top:10px;"><button onclick="updateMem(${m.id}, false)" style="background:#2ed573; color:white; flex:1; border-radius:4px; padding:8px; font-size: 0.7rem; border:none; cursor:pointer;">Restore</button><button onclick="permanentlyDelete(${m.id})" style="background:#333; color:white; flex:1; border-radius:4px; padding:8px; font-size: 0.7rem; border:none; cursor:pointer;">Clear</button></div></div>`;
+                    tGal.appendChild(card);
+                }
+            });
+            document.getElementById('trashCount').innerText = tCount;
+        }
+
+        function updateMem(id, status) {
+            let db = JSON.parse(localStorage.getItem('mems'));
+            db = db.map(m => m.id === id ? {...m, deleted: status} : m);
+            localStorage.setItem('mems', JSON.stringify(db));
+            loadGallery();
+        }
+
+        function permanentlyDelete(id) {
+            if(confirm("Are you sure?")) {
+                let db = JSON.parse(localStorage.getItem('mems'));
+                db = db.filter(m => m.id !== id);
+                localStorage.setItem('mems', JSON.stringify(db));
+                loadGallery();
+            }
+        }
+
+        function toggleTrash() { document.getElementById('trashSection').classList.toggle('hidden'); }
+    </script>
+</body>
+</html>
